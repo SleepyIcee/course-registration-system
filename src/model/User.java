@@ -1,17 +1,21 @@
 package model;
 
-public abstract class User {
-    private String userId;
+public abstract class User implements Displayable {
+    protected String userId;
+    protected String name;
 
-    public User(String userId) {
+    public User(String userId, String name) {
         this.userId = userId;
+        this.name = name;
     }
 
     public String getUserId() {
         return userId;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public String getName() {
+        return name;
     }
+
+    public abstract void showMenu();
 }

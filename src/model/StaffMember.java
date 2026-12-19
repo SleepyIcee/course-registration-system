@@ -1,19 +1,18 @@
 package model;
 
 public class StaffMember extends User {
-    private String staffId;
-
-    public StaffMember(String staffId) {
-        super(staffId);
-        this.staffId = staffId;
+    public StaffMember(String userId, String name) {
+        super(userId, name);
     }
 
-    public String getStaffId() {
-        return staffId;
+    @Override
+    public void showMenu() {
+        System.out.println("\n--- Staff Menu (ID: " + userId + ", Name: " + name + ") ---"
+                + "\n1. Add Course\n2. Remove Course\n3. Update Course Information\n4. Log out");
     }
 
-    public void setStaffId(String staffId) {
-        this.staffId = staffId;
-        setUserId(staffId);
+    @Override
+    public void displayInfo() {
+        System.out.println("Staff ID: " + userId + " | Name: " + name);
     }
 }
