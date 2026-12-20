@@ -26,7 +26,7 @@ public class CourseRegistrationSystem {
         addCourse(new Course("BCN2103", "NETWORK PROGRAMMING", 3));
         addCourse(new Course("BCS2203", "SOFTWARE ENGINEERING", 3));
         addCourse(new Course("BCN3203", "Internet Of Things", 3));
-        addCourse(new Course("ULB3003", "GERMAN LANGUAG", 2));
+        addCourse(new Course("ULB3003", "GERMAN LANGUAGE", 2));
         addCourse(new Course("ULB2003", "ARABIC LANGUAGE", 2));
     }
 
