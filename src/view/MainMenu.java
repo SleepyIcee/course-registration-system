@@ -287,7 +287,7 @@ public class MainMenu {
         System.out.println("Total credit hours: " + student.getTotalCreditHours());
     }
 
-    public void addCourse() {
+    public void addCourse() { //use case 8 aqila
         while (true) {
             System.out.println("\n--- Add Course ---");
             System.out.print("Enter course ID (or 'C' to cancel): ");
@@ -318,7 +318,7 @@ public class MainMenu {
             }
 
             if (system.findCourse(courseId) != null) {
-                System.out.println("Course ID already exists");
+                System.out.println("Course ID already exists"); // exception flow 4a
                 continue;
             }
 
@@ -331,14 +331,14 @@ public class MainMenu {
             }
 
             if (!system.validateCourse(courseId, title, creditHours)) {
-                System.out.println("Error: All fields are required and credit hours must be a positive whole number.");
+                System.out.println("Error: All fields are required and credit hours must be a positive whole number."); // exception flow 4b
                 continue;
             }
 
             Course newCourse = new Course(courseId.toUpperCase(), title, creditHours);
             if (system.addCourse(newCourse)) {
-                System.out.println("Course added successfully: " + newCourse.getCourseId()
-                        + " - " + newCourse.getTitle() + " (" + newCourse.getCreditHours() + " credits)");
+                System.out.print("Course added successfully: ");
+                newCourse.displayInfo();
                 return;
             } else {
                 System.out.println("Failed to add course. Please check the course details.");
@@ -346,7 +346,7 @@ public class MainMenu {
         }
     }
 
-    public void removeCourse() {
+    public void removeCourse() { //use case 9 aqila
         if (system.getNumCourses() == 0) {
             System.out.println("No courses available");
             return;
@@ -389,20 +389,20 @@ public class MainMenu {
                 }
                 return;
             } else {
-                System.out.println("Removal cancelled.");
+                System.out.println("Removal cancelled."); // alt flow 6a: back to step2
             }
         }
     }
 
-    public void updateCourse() {
+    public void updateCourse() { //use case 10 aqila
         if (system.getNumCourses() == 0) {
             System.out.println("No courses available");
             return;
         }
 
+        system.displayAvailableCourses();
         Course course = null;
         while (course == null) {
-            system.displayAvailableCourses();
             System.out.print("Enter course ID to update (or 'C' to cancel): ");
             if (!scanner.hasNextLine()) {
                 return;
@@ -450,10 +450,11 @@ public class MainMenu {
             }
 
             if (system.updateCourse(course.getCourseId(), newTitle, newCreditHours)) {
-                System.out.println("Course updated successfully: " + course.getCourseId() + " - " + course.getTitle() + " (" + course.getCreditHours() + " credits)");
+                System.out.print("Course updated successfully: ");
+                course.displayInfo();
                 return;
             } else {
-                System.out.println("Error: All fields are required and credit hours must be a positive number.");
+                System.out.println("Error: All fields are required and credit hours must be a positive number."); // exception flow 6a: back to step5
             }
         }
     }
