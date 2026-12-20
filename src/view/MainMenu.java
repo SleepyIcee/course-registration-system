@@ -450,7 +450,7 @@ public class MainMenu {
             }
 
             if (system.updateCourse(course.getCourseId(), newTitle, newCreditHours)) {
-                System.out.print("Course updated successfully:");
+                System.out.print("Course updated successfully: ");
                 course.displayInfo();
                 return;
             } else {
