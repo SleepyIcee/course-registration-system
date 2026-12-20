@@ -107,6 +107,7 @@ public class MainMenu {
         if (user == null) {
             System.out.println("Invalid ID");
         } else {
+            user.displayInfo();
             user.showMenu();
         }
     }
@@ -176,19 +177,17 @@ public class MainMenu {
 
         while (true) {
             system.displayAvailableCourses();
-            System.out.print("Enter course ID to register (or 'C' to cancel): ");
-            if (!scanner.hasNextLine()) {
-                return;
-            }
-            String courseId = scanner.nextLine().trim();
-            if (courseId.equalsIgnoreCase("C")) {
-                return;
-            }
-
-            Course course = system.findCourse(courseId);
-            if (course == null) {
-                System.out.println("Course not found");
-                continue;
+           Course course = null;
+            while (course == null) {
+                System.out.print("Enter course ID to register (or 'C' to cancel): ");
+                String courseId = scanner.nextLine().trim();
+                if (courseId.equalsIgnoreCase("C")) {
+                    return;
+                }
+                course = system.findCourse(courseId);
+                if (course == null) {
+                    System.out.println("Course not found");  
+                }
             }
 
             if (student.isAlreadyRegistered(course.getCourseId())) {
@@ -200,7 +199,7 @@ public class MainMenu {
             int courseCredits = course.getCreditHours();
             if (totalCredits + courseCredits > Student.MAX_CREDIT) {
                 System.out.println("Credit hour limit exceeded");
-                return;
+                continue;
             }
 
             if (student.registerCourse(course)) {
