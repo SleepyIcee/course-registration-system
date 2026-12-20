@@ -23,6 +23,11 @@ public class CourseRegistrationSystem {
         addCourse(new Course("BCN3173", "EMBEDDED SYSTEM APPLICATION AND DESIGN", 3));
         addCourse(new Course("BCN2173", "OPERATING SYSTEMS", 3));
         addCourse(new Course("BCN2203", "NETWORK TECHNOLOGIES", 3));
+        addCourse(new Course("BCN2103", "NETWORK PROGRAMMING", 3));
+        addCourse(new Course("BCS2203", "SOFTWARE ENGINEERING", 3));
+        addCourse(new Course("BCN3203", "Internet Of Things", 3));
+        addCourse(new Course("ULB3003", "GERMAN LANGUAG", 2));
+        addCourse(new Course("ULB2003", "ARABIC LANGUAGE", 2));
     }
 
     private static boolean isBlank(String s) {
@@ -179,6 +184,7 @@ public class CourseRegistrationSystem {
 
         existing.setTitle(newTitle.trim());
         existing.setCreditHours(newCreditHours);
+
         return true;
     }
 }
