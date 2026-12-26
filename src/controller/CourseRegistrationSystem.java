@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.Arrays;
 import model.*;
 
 public class CourseRegistrationSystem {
@@ -91,6 +92,10 @@ public class CourseRegistrationSystem {
 
     public int getNumCourses() {
         return numCourses;
+    }
+
+    public Course[] getAvailableCourses() {
+        return Arrays.copyOf(courses, numCourses);
     }
 
     public void displayAvailableCourses() {

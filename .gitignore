@@ -25,3 +25,7 @@ replay_pid*
 
 # documents
 *.pdf
+manifest.mf
+nbproject/
+build.html
+/build/
