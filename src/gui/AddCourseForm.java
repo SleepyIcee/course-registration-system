@@ -154,7 +154,7 @@ public class AddCourseForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
-    dispose(); //alt flow 3a: cancel n return to the opt menu
+    dispose(); //alt flow 3a cancel n return to the opt menu
     }//GEN-LAST:event_btnCancelActionPerformed
 
     /**
