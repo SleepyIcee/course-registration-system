@@ -120,13 +120,13 @@ public class AddCourseForm extends javax.swing.JFrame {
         String title = txtTitle.getText().trim();
         String creditInput = txtCreditHours.getText().trim();
 
-        // exception flow 4a: course ID already exists
+        // exception flow 4a course ID already exists
         if (system.findCourse(courseId) != null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Course ID already exists");
             return;
         }
 
-        // exception flow 4b: credit hours is not a number
+        // exception flow 4b credit hours is not a number
         int creditHours;
         try {
             creditHours = Integer.parseInt(creditInput);
@@ -135,13 +135,13 @@ public class AddCourseForm extends javax.swing.JFrame {
             return;
         }
 
-        // exception flow 4b: empty field or credit hours 0 or less
+        // exception flow 4b empty field or credit hours 0 or less
         if (!system.validateCourse(courseId, title, creditHours)) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: All fields are required and credit hours must be a positive whole number.");
             return;
         }
 
-        // step 5: add the course, step 6: confirmation message
+        // add the course n confirmation message
         model.Course newCourse = new model.Course(courseId.toUpperCase(), title, creditHours);
         if (system.addCourse(newCourse)) {
             javax.swing.JOptionPane.showMessageDialog(this, "Course added successfully: "
