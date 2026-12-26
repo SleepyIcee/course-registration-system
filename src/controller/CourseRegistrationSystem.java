@@ -92,7 +92,12 @@ public class CourseRegistrationSystem {
     public int getNumCourses() {
         return numCourses;
     }
-
+    
+    // phase 3 gui returns a copy of the course list so the gui tables can show it
+    public Course[] getCourses() {
+        return java.util.Arrays.copyOf(courses, numCourses);
+    }
+    
     public void displayAvailableCourses() {
         if (numCourses == 0) {
             System.out.println("No courses available");
