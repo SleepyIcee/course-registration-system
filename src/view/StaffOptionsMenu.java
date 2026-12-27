@@ -353,8 +353,8 @@ public class StaffOptionsMenu extends javax.swing.JFrame {
     // replace the placeholder inside an option panel with the real panel
     private void showInside(javax.swing.JPanel option, javax.swing.JPanel content) {
         option.removeAll();
-        option.setLayout(new java.awt.BorderLayout());
-        option.add(content, java.awt.BorderLayout.CENTER);
+        option.setLayout(new java.awt.GridBagLayout());
+        option.add(content);
         option.revalidate();
         option.repaint();
     }
