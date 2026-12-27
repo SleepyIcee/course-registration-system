@@ -316,11 +316,13 @@ public class StaffOptionsMenu extends javax.swing.JFrame {
 
     private void removeCourseOptionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_removeCourseOptionMouseClicked
         // TODO add your handling code here:
+     removeCoursePanel.loadCourses(); // refresh the list
         cl.show(currentOption, "removeCourse");
     }//GEN-LAST:event_removeCourseOptionMouseClicked
 
     private void updateCourseInformationOptionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_updateCourseInformationOptionMouseClicked
         // TODO add your handling code here:
+     updateCoursePanel.loadCourses(); // refresh the list
         cl.show(currentOption, "updateCourseInformation");
     }//GEN-LAST:event_updateCourseInformationOptionMouseClicked
 
@@ -344,11 +346,29 @@ public class StaffOptionsMenu extends javax.swing.JFrame {
             this.dispose();
         }
     }//GEN-LAST:event_logoutButtonActionPerformed
+    private view.AddCoursePanel addCoursePanel;
+    private view.RemoveCoursePanel removeCoursePanel;
+    private view.UpdateCoursePanel updateCoursePanel;
 
+    // replace the placeholder inside an option panel with the real panel
+    private void showInside(javax.swing.JPanel option, javax.swing.JPanel content) {
+        option.removeAll();
+        option.setLayout(new java.awt.GridBagLayout());
+        option.add(content);
+        option.revalidate();
+        option.repaint();
+    }
     public void closeLoginFrame(Login login, CourseRegistrationSystem system) {
         this.loginFrame = login;
         this.system = system;
         login.setVisible(false);
+      
+        addCoursePanel = new view.AddCoursePanel(system);
+        removeCoursePanel = new view.RemoveCoursePanel(system);
+        updateCoursePanel = new view.UpdateCoursePanel(system);
+        showInside(addCourse, addCoursePanel);
+        showInside(removeCourse, removeCoursePanel);
+        showInside(updateCourseInformation, updateCoursePanel);
     }
 
     public void setUser(User user) {
